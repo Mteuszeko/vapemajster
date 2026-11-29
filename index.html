@@ -340,13 +340,22 @@
     <!-- STOPKA -->
     <footer class="border-t border-borderPurple bg-bg pt-14 pb-10">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-borderPurple">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-borderPurple">
                 <div>
                     <a href="#start" class="inline-flex items-center gap-2 mb-4">
                         <svg class="h-5 w-5 text-royalGold" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
                         <span class="font-brand text-xl font-extrabold tracking-tight"><span class="text-white">Vape</span><span class="text-neonPurple">Majster</span></span>
                     </a>
                     <p class="text-sm text-lavender leading-relaxed max-w-xs">Twój nowoczesny sklep z jednorazówkami i liquidami. Pody już niedługo. Królewski wybór smaków i błyskawiczna dostawa.</p>
+                </div>
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">Informacje</h4>
+                    <ul class="space-y-2.5 text-sm text-lavender">
+                        <li><button type="button" data-info-modal="regulamin" class="hover:text-neonPurple transition-colors cursor-pointer text-left">Regulamin</button></li>
+                        <li><button type="button" data-info-modal="prywatnosc" class="hover:text-neonPurple transition-colors cursor-pointer text-left">Polityka prywatności</button></li>
+                        <li><button type="button" data-info-modal="platnosci" class="hover:text-neonPurple transition-colors cursor-pointer text-left">Sposoby płatności</button></li>
+                        <li><button type="button" data-info-modal="dostawa" class="hover:text-neonPurple transition-colors cursor-pointer text-left">Dostawa</button></li>
+                    </ul>
                 </div>
                 <div>
                     <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">Kontakt</h4>
@@ -410,7 +419,8 @@
             <button id="checkout-btn" type="button" class="w-full rounded-xl bg-gradient-to-r from-neonVivid to-neonMagenta py-4 text-sm font-bold text-white shadow-purple-glow-sm transition-all duration-200 hover:brightness-110 hover:shadow-purple-glow active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Przejdź do zamówienia</button>
         </div>
     </aside>
-  <!-- MODAL LOGOWANIA PRZEZ DISCORD -->
+
+    <!-- MODAL LOGOWANIA PRZEZ DISCORD -->
     <div id="discord-login-modal" class="fixed inset-0 z-[98] hidden items-center justify-center bg-bg/90 backdrop-blur-xl p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="discord-modal-title">
         <div class="w-full max-w-xl rounded-3xl bg-surface border border-neonPurple/50 p-6 sm:p-8 shadow-purple-glow relative overflow-hidden my-auto">
             <div class="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#5865F2]/25 blur-3xl"></div>
@@ -781,9 +791,25 @@
         </div>
     </div>
 
+    <!-- MODAL INFORMACYJNY (REGULAMIN / PRYWATNOŚĆ / PŁATNOŚCI / DOSTAWA) -->
+    <div id="info-modal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-bg/90 backdrop-blur-xl p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+        <div class="w-full max-w-xl rounded-3xl bg-surface border border-neonPurple/50 p-6 sm:p-8 shadow-purple-glow relative overflow-hidden my-auto">
+            <div class="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-neonVivid/20 blur-3xl"></div>
+            <button id="close-info-modal-btn" type="button" aria-label="Zamknij okno informacyjne" class="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-xl bg-surfaceLight border border-borderPurple text-lavender hover:border-neonPurple hover:text-white transition-colors cursor-pointer">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div class="relative z-10">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-neonPurple mb-1.5">VAPE MAJSTER • VAPEMAJSTER.PL</p>
+                <h2 id="info-modal-title" class="font-brand text-2xl font-extrabold text-white mb-4">Informacje</h2>
+                <div id="info-modal-body" class="space-y-3 text-xs sm:text-sm text-lavender leading-relaxed max-h-[60vh] overflow-y-auto pr-1"></div>
+                <button id="ok-info-modal-btn" type="button" class="mt-6 w-full rounded-xl bg-gradient-to-r from-neonVivid to-neonMagenta py-3.5 text-xs sm:text-sm font-bold text-white shadow-purple-glow-sm hover:brightness-110 transition-all cursor-pointer">Rozumiem</button>
+            </div>
+        </div>
+    </div>
+
     <!-- POWIADOMIENIA TOAST -->
     <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 left-5 sm:left-auto z-[110] flex flex-col items-end gap-2"></div>
-  <script>
+    <script>
         const DISCORD_CLIENT_ID = '1574548887165997117';
         const DISCORD_GUILD_ID = '1574519947898388691';
         const DISCORD_INVITE_URL = 'https://discord.gg/RKwaJHzdKQ';
@@ -904,7 +930,7 @@
                 secondary: '#f97316',
                 svgType: 'disposable'
             },
-    {
+            {
                 id: 201,
                 name: 'Liquid ELFLIQ 30ml 5%',
                 category: 'liquidy',
@@ -1355,8 +1381,11 @@
         }
 
         function updateBodyScrollLock() {
-            const ids = ['age-modal', 'discord-login-modal', 'cart-overlay', 'checkout-modal', 'inpost-modal', 'order-modal'];
-            document.body.style.overflow = ids.some(id => !document.getElementById(id).classList.contains('hidden')) ? 'hidden' : '';
+            const ids = ['age-modal', 'discord-login-modal', 'cart-overlay', 'checkout-modal', 'inpost-modal', 'order-modal', 'info-modal'];
+            document.body.style.overflow = ids.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            }) ? 'hidden' : '';
         }
 
         function openCart() {
@@ -1635,6 +1664,59 @@
             return null;
         }
 
+        const INFO_PAGES = {
+            regulamin: {
+                title: 'Regulamin sklepu',
+                html: `
+                    <p><strong class="text-white">1. Wiek 18+:</strong> Sklep <strong class="text-white">vapemajster.pl</strong> sprzedaje wyroby z nikotyną oraz akcesoria wyłącznie osobom, które ukończyły 18. rok życia.</p>
+                    <p><strong class="text-white">2. Zamówienia i Discord:</strong> Składanie zamówień wymaga zalogowania przez Discord oraz obecności na serwerze Vape Majster. Po złożeniu zamówienia tworzony jest prywatny ticket.</p>
+                    <p><strong class="text-white">3. Dostępność:</strong> Produkty z oznaczeniem <strong class="text-white">WYPRZEDANE</strong> lub ze stanem <strong class="text-white">0 szt.</strong> nie podlegają zamówieniu.</p>
+                `
+            },
+            prywatnosc: {
+                title: 'Polityka prywatności',
+                html: `
+                    <p><strong class="text-white">1. Jakie dane przetwarzamy:</strong> Podstawowe dane z konta Discord (ID, nick, awatar) potrzebne do obsługi koszyka i ticketów oraz dane podane w formularzu zamówienia (e-mail, imię i nazwisko, telefon, adres/Paczkomat).</p>
+                    <p><strong class="text-white">2. Cel przetwarzania:</strong> Realizacja zamówienia, wysyłka paczki, kontakt w sprawie zamówienia oraz weryfikacja członkostwa na serwerze Discord.</p>
+                    <p><strong class="text-white">3. Kontakt:</strong> W sprawach związanych z danymi napisz na <a href="mailto:vapemajster@gmail.com" class="text-neonPurple underline">vapemajster@gmail.com</a>.</p>
+                `
+            },
+            platnosci: {
+                title: 'Sposoby płatności',
+                html: `
+                    <p><strong class="text-white">1. BLIK (Ticket na Discordzie):</strong> Szybka płatność kodem BLIK realizowana po utworzeniu prywatnego ticketa na serwerze Discord.</p>
+                    <p><strong class="text-white">2. Za pobraniem (COD):</strong> Płatność przy odbiorze — wymaga potwierdzenia wysyłki w prywatnym tickecie na Discordzie.</p>
+                    <p><strong class="text-white">3. Kody rabatowe:</strong> Rabaty (np. <strong class="text-royalGold">MAJSTER10</strong>) naliczane są w podsumowaniu zamówienia przed złożeniem ticketa.</p>
+                `
+            },
+            dostawa: {
+                title: 'Dostawa',
+                html: `
+                    <p><strong class="text-white">1. Paczkomat InPost 24/7:</strong> Szybka wysyłka w 24h (dla zamówień opłaconych i potwierdzonych). Darmowa dostawa już od <strong class="text-royalGold">150,00 zł</strong>.</p>
+                    <p><strong class="text-white">2. Dostawa za pobraniem:</strong> Realizowana po potwierdzeniu zamówienia na tickecie Discord.</p>
+                    <p><strong class="text-white">3. Wybór punktu:</strong> Punkt odbioru wybierzesz wygodnie na interaktywnej mapie Paczkomatów w oknie zamówienia.</p>
+                `
+            }
+        };
+
+        function openInfoModal(key) {
+            const page = INFO_PAGES[key];
+            if (!page) return;
+            document.getElementById('info-modal-title').textContent = page.title;
+            document.getElementById('info-modal-body').innerHTML = page.html;
+            const m = document.getElementById('info-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            updateBodyScrollLock();
+        }
+
+        function closeInfoModal() {
+            const m = document.getElementById('info-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            updateBodyScrollLock();
+        }
+
         function showOrderConfirmationModal(orderData, ticketUrl = null) {
             const modal = document.getElementById('order-modal');
             document.getElementById('order-number').textContent = orderData.orderNumber;
@@ -1671,6 +1753,11 @@
 
         document.addEventListener('DOMContentLoaded', async () => {
             ['footer-discord-link', 'checkout-top-discord-link', 'order-discord-cta', 'co-server-join-link'].forEach(id => { const el = document.getElementById(id); if (el) el.href = DISCORD_INVITE_URL; });
+            document.querySelectorAll('[data-info-modal]').forEach(btn => {
+                btn.addEventListener('click', () => openInfoModal(btn.dataset.infoModal));
+            });
+            document.getElementById('close-info-modal-btn').addEventListener('click', closeInfoModal);
+            document.getElementById('ok-info-modal-btn').addEventListener('click', closeInfoModal);
 
             const ageModal = document.getElementById('age-modal');
             if (sessionStorage.getItem('vapemajster_age_18') === 'true') ageModal.classList.add('hidden');
@@ -1804,6 +1891,7 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
                 if (!document.getElementById('inpost-modal').classList.contains('hidden')) closeInpostModal();
+                else if (!document.getElementById('info-modal').classList.contains('hidden')) closeInfoModal();
                 else if (!document.getElementById('discord-login-modal').classList.contains('hidden')) closeDiscordModal();
                 else if (!document.getElementById('order-modal').classList.contains('hidden')) closeOrderConfirmationModal();
                 else if (!document.getElementById('checkout-modal').classList.contains('hidden')) closeCheckoutModal();
